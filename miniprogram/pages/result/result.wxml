@@ -1,0 +1,69 @@
+<!--
+  快照详情/列表页
+  用户A查看从好友处收到的照片与位置
+-->
+<view class="page-container">
+  
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="header-title">收到的快照</text>
+    <text class="header-count" wx:if="{{snapshots.length}}">共 {{snapshots.length}} 条</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && snapshots.length === 0}}">
+    <text class="empty-icon">📭</text>
+    <text class="empty-title">暂无快照</text>
+    <text class="empty-desc">分享小程序给好友后，他们拍照和定位信息将出现在这里</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 快照列表 -->
+  <view class="snapshot-list" wx:if="{{snapshots.length > 0}}">
+    <view 
+      class="snapshot-card" 
+      wx:for="{{snapshots}}" 
+      wx:key="id"
+      bindtap="handleViewDetail"
+      data-id="{{item.id}}"
+    >
+      <!-- 照片预览 -->
+      <image 
+        class="card-photo" 
+        src="{{item.photoUrl}}" 
+        mode="aspectFill"
+        lazy-load
+      />
+      
+      <!-- 信息区 -->
+      <view class="card-info">
+        <text class="card-time">{{item.formattedTime}}</text>
+        
+        <view class="card-location">
+          <text class="location-icon">📍</text>
+          <text class="location-text">{{item.latitude.toFixed(4)}}, {{item.longitude.toFixed(4)}}</text>
+        </view>
+        
+        <view class="card-meta">
+          <text class="meta-item">精度: {{item.accuracy}}m</text>
+          <text class="meta-item" wx:if="{{item.speed}}">速度: {{item.speed}}km/h</text>
+        </view>
+      </view>
+
+      <!-- 箭头 -->
+      <view class="card-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore && snapshots.length > 0}}">
+    <text bindtap="handleLoadMore" wx:if="{{!loadingMore}}">加载更多</text>
+    <view class="loading-spinner small" wx:if="{{loadingMore}}"></view>
+  </view>
+
+</view>

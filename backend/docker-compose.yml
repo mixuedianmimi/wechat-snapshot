@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: wechat-snapshot
+    restart: always
+    ports:
+      - "3000:3000"
+    volumes:
+      # 持久化存储：上传的照片和数据文件
+      - ./uploads:/app/uploads
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # 以下变量通过 .env 文件注入
+      - WECHAT_APPID=${WECHAT_APPID}
+      - WECHAT_SECRET=${WECHAT_SECRET}
+      - DOMAIN=${DOMAIN:-http://localhost:3000}
+      - UPLOAD_DIR=/app/uploads
+      - DB_PATH=/app/data/snapshots
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # 可选：Nginx 反向代理（生产推荐）
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: wechat-snapshot-nginx
+  #   restart: always
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+  #     - ./ssl:/etc/nginx/ssl:ro
+  #   depends_on:
+  #     - backend

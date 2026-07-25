@@ -1,0 +1,116 @@
+<!--
+  主页面 - 位置快照助手
+  流程：
+    1. 检测是否为分享入口
+    2. 如是：自动触发拍照 + 获取位置 → 上传
+    3. 如否：展示分享引导页
+-->
+<view class="page-container">
+  
+  <!-- ===== 状态：加载中 ===== -->
+  <view class="status-area" wx:if="{{status === 'loading'}}">
+    <view class="loading-spinner"></view>
+    <text class="status-text">正在初始化...</text>
+    <text class="status-sub">{{loadingText}}</text>
+  </view>
+
+  <!-- ===== 状态：被分享者进入 - 自动拍照流程 ===== -->
+  <view class="status-area" wx:if="{{status === 'capturing'}}">
+    <view class="camera-hint">
+      <view class="camera-icon">📷</view>
+      <text class="status-text">正在获取快照...</text>
+      <text class="status-sub">{{loadingText}}</text>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 状态：上传中 ===== -->
+  <view class="status-area" wx:if="{{status === 'uploading'}}">
+    <view class="loading-spinner"></view>
+    <text class="status-text">正在发送快照...</text>
+    <text class="status-sub">照片和定位信息传输中</text>
+  </view>
+
+  <!-- ===== 状态：成功 ===== -->
+  <view class="status-area" wx:if="{{status === 'success'}}">
+    <view class="success-icon">✓</view>
+    <text class="status-text">发送成功！</text>
+    <text class="status-sub">照片与位置信息已发送给分享者</text>
+    
+    <!-- 微信原生地图卡片 -->
+    <view class="location-card" wx:if="{{location}}" bindtap="handleOpenMap">
+      <view class="location-card-header">
+        <view class="location-dot">📍</view>
+        <text class="location-card-title">我的位置</text>
+      </view>
+      <view class="location-card-body">
+        <text class="location-coords">{{location.latitude.toFixed(6)}}, {{location.longitude.toFixed(6)}}</text>
+        <text class="location-accuracy" wx:if="{{location.accuracy}}">精度 {{location.accuracy}} 米</text>
+      </view>
+      <view class="location-card-action">
+        <text>查看地图</text>
+        <text class="location-arrow">›</text>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="handleBackHome">返回首页</button>
+  </view>
+
+  <!-- ===== 状态：失败 ===== -->
+  <view class="status-area" wx:if="{{status === 'error'}}">
+    <view class="error-icon">✕</view>
+    <text class="status-text">发送失败</text>
+    <text class="status-sub">{{errorMsg}}</text>
+    <button class="btn-primary" bindtap="handleRetry">重新尝试</button>
+  </view>
+
+  <!-- ===== 状态：正常入口（非分享）- 引导页 ===== -->
+  <view class="status-area" wx:if="{{status === 'guide'}}">
+    <view class="guide-container">
+      <view class="guide-icon">📍</view>
+      <text class="guide-title">位置快照助手</text>
+      <text class="guide-desc">将本小程序分享给好友后，对方打开时将自动拍照并将位置信息发送给您。</text>
+      
+      <view class="guide-steps">
+        <view class="step">
+          <view class="step-num">1</view>
+          <text class="step-text">点击下方分享按钮</text>
+        </view>
+        <view class="step-arrow">↓</view>
+        <view class="step">
+          <view class="step-num">2</view>
+          <text class="step-text">选择要分享的好友</text>
+        </view>
+        <view class="step-arrow">↓</view>
+        <view class="step">
+          <view class="step-num">3</view>
+          <text class="step-text">好友打开后自动拍照并定位</text>
+        </view>
+        <view class="step-arrow">↓</view>
+        <view class="step">
+          <view class="step-num">4</view>
+          <text class="step-text">您将收到对方的照片和位置</text>
+        </view>
+      </view>
+
+      <button class="btn-primary share-btn" open-type="share">
+        分享给好友
+      </button>
+      <text class="guide-tip">点击上方按钮将小程序分享给微信好友</text>
+    </view>
+  </view>
+
+  <!-- ===== 状态：权限请求中 ===== -->
+  <view class="status-area" wx:if="{{status === 'requestAuth'}}">
+    <view class="auth-prompt">
+      <view class="auth-icon">🔐</view>
+      <text class="status-text">需要您的授权</text>
+      <text class="status-sub">为了将快照发送给分享者，需要获取摄像头和位置权限</text>
+      <button class="btn-primary" bindtap="handleRequestAuth">同意授权</button>
+      <button class="btn-secondary" bindtap="handleBackHome">暂不授权</button>
+    </view>
+  </view>
+
+</view>

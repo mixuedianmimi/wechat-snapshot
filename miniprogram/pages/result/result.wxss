@@ -1,0 +1,166 @@
+/* 快照列表页样式 */
+
+.page-container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ===== 头部 ===== */
+.header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 40rpx 40rpx 32rpx;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.header-title {
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.header-count {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 26rpx;
+}
+
+/* ===== 空状态 ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 60rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-title {
+  font-size: 32rpx;
+  color: #999;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 26rpx;
+  color: #bbb;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ===== 加载 ===== */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.loading-spinner {
+  width: 56rpx;
+  height: 56rpx;
+  border: 4rpx solid #e5e5e5;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+.loading-spinner.small {
+  width: 40rpx;
+  height: 40rpx;
+  border-width: 3rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== 快照卡片 ===== */
+.snapshot-list {
+  padding: 24rpx;
+}
+
+.snapshot-card {
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s;
+}
+
+.snapshot-card:active {
+  transform: scale(0.985);
+}
+
+.card-photo {
+  width: 180rpx;
+  height: 180rpx;
+  flex-shrink: 0;
+  background: #f0f0f0;
+}
+
+.card-info {
+  flex: 1;
+  padding: 24rpx;
+  overflow: hidden;
+}
+
+.card-time {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.card-location {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.location-icon {
+  font-size: 22rpx;
+  margin-right: 8rpx;
+}
+
+.location-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.card-meta {
+  display: flex;
+  gap: 16rpx;
+}
+
+.meta-item {
+  font-size: 22rpx;
+  color: #aaa;
+}
+
+.card-arrow {
+  padding: 0 24rpx;
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+/* ===== 加载更多 ===== */
+.load-more {
+  display: flex;
+  justify-content: center;
+  padding: 32rpx;
+  color: #999;
+  font-size: 26rpx;
+}

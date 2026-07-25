@@ -1,0 +1,13 @@
+# 后端
+backend/node_modules/
+backend/.env
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/data/
+backend/logs/
+backend/app.pid
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log

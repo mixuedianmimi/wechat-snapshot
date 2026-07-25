@@ -1,0 +1,18 @@
+# Render 免费部署配置
+services:
+  - type: web
+    name: wechat-snapshot
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: WECHAT_APPID
+        value: wxb853fead9e1c4bb5
+      - key: WECHAT_SECRET
+        value: your_secret_here
+      - key: DOMAIN
+        value: https://wechat-snapshot.onrender.com
+      - key: UPLOAD_DIR
+        value: ./uploads
+      - key: DB_PATH
+        value: ./data/snapshots
