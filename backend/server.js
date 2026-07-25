@@ -130,23 +130,29 @@ wss.on('connection', (ws, req) => {
 
 // ==================== 启动 ====================
 
-server.listen(PORT, () => {
-  console.log('')
-  console.log('╔══════════════════════════════════════════╗')
-  console.log('║     📍 位置快照助手 - 后端服务          ║')
-  console.log('╠══════════════════════════════════════════╣')
-  console.log(`║  地址: http://localhost:${PORT}           ║`)
-  console.log(`║  API:  http://localhost:${PORT}/api       ║`)
-  console.log(`║  WS:   ws://localhost:${PORT}             ║`)
-  console.log(`║  图片: http://localhost:${PORT}/uploads    ║`)
-  console.log('╚══════════════════════════════════════════╝')
-  console.log('')
-})
+// 导出 app 供 serverless 平台（Vercel）使用
+module.exports = app
 
-// 优雅退出
-process.on('SIGINT', () => {
-  console.log('\n[Server] 正在关闭...')
-  wss.close()
-  server.close()
-  process.exit(0)
-})
+// 直接运行时启动 HTTP 服务
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log('')
+    console.log('╔══════════════════════════════════════════╗')
+    console.log('║     📍 位置快照助手 - 后端服务          ║')
+    console.log('╠══════════════════════════════════════════╣')
+    console.log(`║  地址: http://localhost:${PORT}           ║`)
+    console.log(`║  API:  http://localhost:${PORT}/api       ║`)
+    console.log(`║  WS:   ws://localhost:${PORT}             ║`)
+    console.log(`║  图片: http://localhost:${PORT}/uploads    ║`)
+    console.log('╚══════════════════════════════════════════╝')
+    console.log('')
+  })
+
+  // 优雅退出
+  process.on('SIGINT', () => {
+    console.log('\n[Server] 正在关闭...')
+    wss.close()
+    server.close()
+    process.exit(0)
+  })
+}
